@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010354-BE38-GreedyStrictTwoSumfreeSequencesAreUltimatelyPeriodic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $1\\le f<g$, let $S_{f,g}$ be the set of terms of the greedy strict two-sumfree sequence with first terms $f$ and $g$. The conjecture asserts that the characteristic sequence of $S_{f,g}$ is ultimately periodic. In other words, for each such pair there are integers $N\\ge 1$ and $q\\ge 1$ such that\n$$\n\\forall x\\in\\mathbb{N},\\qquad x\\ge N\\ \\Longrightarrow\\ \\bigl(x\\in S_{f,g}\\ \\Longleftrightarrow\\ x+q\\in S_{f,g}\\bigr).\n$$",
+          "title": "Eventual periodicity of all greedy strict two-sumfree sequences",
+          "value": "The conjecture asks whether excluding sums of two distinct earlier terms forces an eventually repeating membership pattern for every positive starting pair."
+        },
+        "zh": {
+          "statement": "对任意一对正整数 $1\\le f<g$，记以 $f$ 和 $g$ 为首两项的贪心严格二项无和序列的值域为 $S_{f,g}$。猜想断言，$S_{f,g}$ 的特征序列最终呈周期性。也就是说，对每一对这样的种子，都存在整数 $N\\ge 1$ 和 $q\\ge 1$，使得\n$$\n\\forall x\\in\\mathbb{N},\\qquad x\\ge N\\ \\Longrightarrow\\ \\bigl(x\\in S_{f,g}\\ \\Longleftrightarrow\\ x+q\\in S_{f,g}\\bigr).\n$$",
+          "title": "所有贪心严格二项无和序列的最终周期性",
+          "value": "这个猜想问，对任意一对正整数种子，排除两个不同前项之和的贪心规则是否总会使成员模式最终重复。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daan van Berkel",
+          "Wieb Bosma"
+        ],
+        "locator": "Section One, Conjecture Two, printed page three. The greedy rule and the meaning of ultimate periodicity are defined on printed pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Van Berkel and Bosma prove periodicity for a restricted range in Theorem Fourteen, summarized in Theorem One. They describe additional families and special cases in Theorems Ten and Eleven and Remarks Thirteen.",
+        "revision": "6a7c649a89612fef087ac0d08b51b317e4e26fec",
+        "sha256": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0"
+      },
+      "state": "preparing",
+      "target_digest": "a8fd188bd6556355722961a4a861ca3ac22346652c7d1de5995f52de3c8128b2"
+    }
+  }
 }
