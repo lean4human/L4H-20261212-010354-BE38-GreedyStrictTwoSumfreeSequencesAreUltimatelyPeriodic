@@ -24,6 +24,30 @@
           "value": "这个猜想问，对任意一对正整数种子，排除两个不同前项之和的贪心规则是否总会使成员模式最终重复。"
         }
       },
+      "review": {
+        "boundary_cases": "The first seed may be one and the gap may be one or arbitrarily large. At the first recurrence step exactly one distinct-index pair is available. The cutoff includes its endpoint and a shift of one is allowed.",
+        "correspondence": {
+          "conclusion": "For each seed pair the set of generated values has a positive integral membership shift on an entire tail. The equivalence compares membership at both positions for every value in the tail.",
+          "correspondence": "The seed equations and least-element condition determine the unique greedy sequence. Existential equality to a sequence term represents its range, whose characteristic values agree under the quantified shift.",
+          "definitions": "The opening rule on page one starts from a strictly increasing positive prefix and takes the least greater integer unavailable as a sum of the prescribed number of distinct previous values. Pages one and two explain ultimate periodicity through the characteristic sequence.",
+          "hypotheses": "The source allows every positive first seed and strictly greater second seed. The recurrence specializes the source definition to two summands, reindexing the entries from zero.",
+          "reviewer": "site-review-EVR_R-H6LkIGJoawJYfokVMoKGpdbIIMzhk-rPzZBkk",
+          "scope": "The source and target both cover all increasing positive seed pairs. Exact numerical periods, preperiods, moduli and higher numbers of summands are addressed by distinct statements.",
+          "source_statement": "Conjecture Two in Section One on printed page three of the second arXiv version asks for ultimate periodicity for every ordered pair of increasing positive seeds."
+        },
+        "dependencies": "The Lean target imports Mathlib for natural numbers, set notation and IsLeast. It expresses the recurrence and the tail membership property directly. The source gives partial periodicity results, while this audit establishes correspondence of the complete conjecture.",
+        "domains": "Seeds, sequence indices, terms, shift, cutoff and all tested values are natural numbers. The seed bounds and strict recurrence imply positivity of the entries. The cutoff restricts the domain of the characteristic test to positive values.",
+        "evidence": {
+          "audit_sha256": "5a1ad021c9dbf548c3f70ce4e81b974e645db4ffb49a13ccfc942c15b2b2ec15",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2523d855bbe82adf084edf172c89a0e4e83574146938d859b5f6420ef9cfab0"
+        },
+        "nonvacuity": "Every finite prefix has finitely many forbidden sums. Increasing above the previous entry and the largest forbidden sum gives a candidate, so leastness recursively fixes an infinite increasing sequence for every seed pair. The positive shift imposes a substantive condition on its unbounded range.",
+        "preparer": "site-publication-6a7c649a89612fef087ac0d08b51b317e4e26fec",
+        "reviewer": "site-review-EVR_R-H6LkIGJoawJYfokVMoKGpdbIIMzhk-rPzZBkk",
+        "source_sha256": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0",
+        "target_digest": "a8fd188bd6556355722961a4a861ca3ac22346652c7d1de5995f52de3c8128b2"
+      },
       "source": {
         "authors": [
           "Daan van Berkel",
@@ -35,7 +59,7 @@
         "revision": "6a7c649a89612fef087ac0d08b51b317e4e26fec",
         "sha256": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8fd188bd6556355722961a4a861ca3ac22346652c7d1de5995f52de3c8128b2"
     }
   }
