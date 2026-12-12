@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair with first seed one and the pairs with consecutive seeds all satisfy these hypotheses. Zero and equal seeds are excluded by the stated inequalities.",
+      "clause": "seed-domain",
+      "conclusion": "For each ordered seed pair the target proceeds to assert eventual periodicity of that pair's sequence.",
+      "definitions": "The two seeds are the first two distinct values of the strict greedy sequence in the source.",
+      "dependencies": "The hypotheses use only natural numbers and their order from Mathlib.",
+      "hypotheses": "The natural-number domain together with the inequalities gives exactly the increasing positive pairs in Conjecture Two.",
+      "nonvacuity": "The seed domain is inhabited, including the pair one and two, and permits arbitrarily large gaps.",
+      "quantifiers": "Both seeds are universally quantified before the choice of the sequence, cutoff, or period.",
+      "scope_and_credit": "These are the full seed hypotheses in Van Berkel and Bosma's Conjecture Two on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first recursive step has index zero and produces the third term. Both positions before that step are determined by the seeds.",
+      "clause": "initial-terms",
+      "conclusion": "The equality at zero fixes the first term and the equality at one fixes the second.",
+      "definitions": "The source initializes the sequence at its first two positions. The manuscript and Lean shift those positions to zero and one.",
+      "dependencies": "The initialization uses the same natural-valued function as the recurrence and the membership conclusion.",
+      "hypotheses": "The first seed is positive and the second exceeds it, so the initial two sequence values are positive and strictly increasing.",
+      "nonvacuity": "Both initial values can be assigned for every allowed pair, and the greedy rule gives a unique continuation.",
+      "quantifiers": "The sequence is chosen after both seeds, with the two seed equalities inside that same existential.",
+      "scope_and_credit": "Section One on page one uses indices starting at one. The change of index preserves the authors' prescribed initialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stage zero only the pair of initial entries is tested. At every stage strict ordering excludes repeated indices while counting each unordered pair once.",
+      "clause": "greedy-minimum",
+      "conclusion": "Each next term increases and avoids the forbidden sums. Leastness fixes the choice among all such terms.",
+      "definitions": "IsLeast requires the next term to belong to the eligible set and to be at most every eligible candidate, as the source's greedy instruction requires.",
+      "dependencies": "The rule uses natural-number order, addition and Mathlib's IsLeast. Strict growth makes distinct earlier indices correspond to distinct earlier values.",
+      "hypotheses": "The strict bound above the previous term makes eligible integers positive. The upper bound on the larger index puts both summands in the available prefix.",
+      "nonvacuity": "The finite prefix has bounded pair sums. A natural number above both that bound and the previous term is eligible, so its eligible set has a unique least element.",
+      "quantifiers": "Every natural stage is covered. At each stage every qualifying pair of earlier indices is tested for every candidate.",
+      "scope_and_credit": "This is the greedy and strict definition introduced by Van Berkel and Bosma on page one, specialized to two distinct earlier entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested value is the cutoff itself. A period valid from the start can use cutoff one, consistent with the source's positive domain.",
+      "clause": "eventual-cutoff-and-shift",
+      "conclusion": "Each pair is required to have some cutoff and some positive shift for its membership pattern.",
+      "definitions": "The cutoff is in the value domain of the characteristic sequence. The shift is its positive period measured in that same domain.",
+      "dependencies": "The mathematical condition uses the natural-number order of the same value domain used to define range membership.",
+      "hypotheses": "The cutoff is at least one. Positivity of a natural shift is equivalent to being at least one as written in the manuscript.",
+      "nonvacuity": "The strict positivity bound excludes the identity shift. The tested tail contains arbitrarily large natural numbers for every cutoff.",
+      "quantifiers": "The cutoff and positive shift are chosen for each pair and its greedy sequence before all values at or above the cutoff are tested.",
+      "scope_and_credit": "The authors' definition on pages one and two and Conjecture Two on page three call for existence of a period. Specific least parameters are a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes gaps as well as present values. Values below the cutoff are unrestricted by the periodicity condition.",
+      "clause": "characteristic-periodicity",
+      "conclusion": "Range membership at a tail value is equivalent in both directions to range membership at that value plus the shift. Thus the characteristic bits agree.",
+      "definitions": "The range of the same greedy sequence defines the values where the characteristic sequence is one.",
+      "dependencies": "The existential range test uses the same sequence fixed by the seed and recurrence clauses. It requires no separate periodicity or least period theorem.",
+      "hypotheses": "Only the condition that the value is at least the cutoff limits the equivalence, and the positive shift comes from the preceding existential.",
+      "nonvacuity": "The increasing sequence has unbounded range and the comparison is made at all values in an infinite tail, including arbitrarily large members.",
+      "quantifiers": "Every natural value in the tail is tested. Each side of the equivalence has its own existential sequence-index witness.",
+      "scope_and_credit": "This is the precise characteristic-sequence meaning given on pages one and two for the whole of Van Berkel and Bosma's Conjecture Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2523d855bbe82adf084edf172c89a0e4e83574146938d859b5f6420ef9cfab0",
+  "repository": "lean4human/L4H-20261212-010354-BE38-GreedyStrictTwoSumfreeSequencesAreUltimatelyPeriodic",
+  "reviewer_operation": "site-review-EVR_R-H6LkIGJoawJYfokVMoKGpdbIIMzhk-rPzZBkk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently numbered conjecture on printed page three is read with the construction and explanation of ultimate periodicity on pages one and two. The frozen text and Lean account for the entire quantifier over seed pairs, the initial entries, the greedy least-choice condition with two distinct earlier terms, and the positive shift on each characteristic tail. The strict increase and unique continuation identify the range with the authors' sequence. The source's numerical parameter questions impose additional obligations in their own statements.",
+  "source_digest": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0",
+  "target_id": "proposition"
+}
