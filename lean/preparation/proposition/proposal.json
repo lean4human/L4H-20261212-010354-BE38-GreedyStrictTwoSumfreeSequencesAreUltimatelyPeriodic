@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $1\\le f<g$",
+      "id": "seed-domain",
+      "lean_fragment": "∀ f g : ℕ, 1 ≤ f → f < g →\n    ∃ s : ℕ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use zero-based indexing, so that $s_0=f$ and $s_1=g$.",
+      "id": "initial-terms",
+      "lean_fragment": "∃ s : ℕ → ℕ,\n      s 0 = f ∧ s 1 = g ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, the next term $s_{n+2}$ is the least integer $x>s_{n+1}$ such that $x\\ne s_i+s_j$ for all indices $0\\le i<j\\le n+1$.",
+      "id": "greedy-minimum",
+      "lean_fragment": "IsLeast {x : ℕ | s (n + 1) < x ∧\n          (∀ i j : ℕ, i < j → j ≤ n + 1 → x ≠ s i + s j)} (s (n + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each such pair there are integers $N\\ge 1$ and $q\\ge 1$ such that",
+      "id": "eventual-cutoff-and-shift",
+      "lean_fragment": "∃ N q : ℕ, 1 ≤ N ∧ 0 < q ∧\n        ∀ x : ℕ, N ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall x\\in\\mathbb{N},\\qquad x\\ge N\\ \\Longrightarrow\\ \\bigl(x\\in S_{f,g}\\ \\Longleftrightarrow\\ x+q\\in S_{f,g}\\bigr).",
+      "id": "characteristic-periodicity",
+      "lean_fragment": "∀ x : ℕ, N ≤ x →\n          ((∃ i : ℕ, s i = x) ↔ (∃ i : ℕ, s i = x + q))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a7c649a89612fef087ac0d08b51b317e4e26fec",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies both starting values and the least eligible next term. For each starting pair it asks for a positive shift preserving membership in both directions beyond a cutoff.",
+      "credit": "Daan van Berkel and Wieb Bosma state this conjecture in the introduction to the second version of their paper. They prove periodicity when the difference between the seeds is smaller than the first seed and describe further families with first seed one.",
+      "motivation": "The paper reports extensive computations suggesting that every strict greedy sequence started from two increasing positive integers eventually repeats its pattern of membership.",
+      "statement": "For every pair of positive integers $1\\le f<g$, let $S_{f,g}$ be the set of terms of the greedy strict two-sumfree sequence with first terms $f$ and $g$. The conjecture asserts that the characteristic sequence of $S_{f,g}$ is ultimately periodic. In other words, for each such pair there are integers $N\\ge 1$ and $q\\ge 1$ such that\n$$\n\\forall x\\in\\mathbb{N},\\qquad x\\ge N\\ \\Longrightarrow\\ \\bigl(x\\in S_{f,g}\\ \\Longleftrightarrow\\ x+q\\in S_{f,g}\\bigr).\n$$",
+      "title": "Eventual periodicity of all greedy strict two-sumfree sequences"
+    },
+    "zh": {
+      "contribution": "形式化命题固定首两项，并要求每一步都取满足条件的最小整数。对每一对种子，命题要求存在一个起点和一个正平移，使起点以后的成员资格双向保持。",
+      "credit": "达安·范贝尔克和维布·博斯马在论文第二版引言中提出本条猜想。他们证明种子差小于首种子时的周期性，并给出首种子为一的其他情形。",
+      "motivation": "作者报告了大量计算，这些计算表明，从任意两个递增正整数出发的严格贪心序列，其成员分布可能总会在某处开始重复。",
+      "statement": "对任意一对正整数 $1\\le f<g$，记以 $f$ 和 $g$ 为首两项的贪心严格二项无和序列的值域为 $S_{f,g}$。猜想断言，$S_{f,g}$ 的特征序列最终呈周期性。也就是说，对每一对这样的种子，都存在整数 $N\\ge 1$ 和 $q\\ge 1$，使得\n$$\n\\forall x\\in\\mathbb{N},\\qquad x\\ge N\\ \\Longrightarrow\\ \\bigl(x\\in S_{f,g}\\ \\Longleftrightarrow\\ x+q\\in S_{f,g}\\bigr).\n$$",
+      "title": "所有贪心严格二项无和序列的最终周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010354-BE38-GreedyStrictTwoSumfreeSequencesAreUltimatelyPeriodic",
+  "review_scope": {
+    "boundary_cases": "The first seed may be one and the gap may be one or arbitrarily large. At the first recurrence step exactly one distinct-index pair is available. The cutoff includes its endpoint and a shift of one is allowed.",
+    "correspondence": {
+      "conclusion": "For each seed pair the set of generated values has a positive integral membership shift on an entire tail. The equivalence compares membership at both positions for every value in the tail.",
+      "correspondence": "The seed equations and least-element condition determine the unique greedy sequence. Existential equality to a sequence term represents its range, whose characteristic values agree under the quantified shift.",
+      "definitions": "The opening rule on page one starts from a strictly increasing positive prefix and takes the least greater integer unavailable as a sum of the prescribed number of distinct previous values. Pages one and two explain ultimate periodicity through the characteristic sequence.",
+      "hypotheses": "The source allows every positive first seed and strictly greater second seed. The recurrence specializes the source definition to two summands, reindexing the entries from zero.",
+      "reviewer": "site-review-EVR_R-H6LkIGJoawJYfokVMoKGpdbIIMzhk-rPzZBkk",
+      "scope": "The source and target both cover all increasing positive seed pairs. Exact numerical periods, preperiods, moduli and higher numbers of summands are addressed by distinct statements.",
+      "source_statement": "Conjecture Two in Section One on printed page three of the second arXiv version asks for ultimate periodicity for every ordered pair of increasing positive seeds."
+    },
+    "dependencies": "The Lean target imports Mathlib for natural numbers, set notation and IsLeast. It expresses the recurrence and the tail membership property directly. The source gives partial periodicity results, while this audit establishes correspondence of the complete conjecture.",
+    "domains": "Seeds, sequence indices, terms, shift, cutoff and all tested values are natural numbers. The seed bounds and strict recurrence imply positivity of the entries. The cutoff restricts the domain of the characteristic test to positive values.",
+    "nonvacuity": "Every finite prefix has finitely many forbidden sums. Increasing above the previous entry and the largest forbidden sum gives a candidate, so leastness recursively fixes an infinite increasing sequence for every seed pair. The positive shift imposes a substantive condition on its unbounded range.",
+    "preparer": "site-publication-6a7c649a89612fef087ac0d08b51b317e4e26fec",
+    "reviewer": "site-review-EVR_R-H6LkIGJoawJYfokVMoKGpdbIIMzhk-rPzZBkk",
+    "source_sha256": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0",
+    "target_digest": "a8fd188bd6556355722961a4a861ca3ac22346652c7d1de5995f52de3c8128b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daan van Berkel",
+      "Wieb Bosma"
+    ],
+    "locator": "Section One, Conjecture Two, printed page three. The greedy rule and the meaning of ultimate periodicity are defined on printed pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Van Berkel and Bosma prove periodicity for a restricted range in Theorem Fourteen, summarized in Theorem One. They describe additional families and special cases in Theorems Ten and Eleven and Remarks Thirteen.",
+    "revision": "6a7c649a89612fef087ac0d08b51b317e4e26fec",
+    "sha256": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0"
+  },
+  "source_digest": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0",
+  "sources": {
+    "README.md": {
+      "sha256": "ef6347002793eb477a13aad3cced13f189e0e9c20dc170b60a2611afea0412b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ f g : ℕ, 1 ≤ f → f < g →\n    ∃ s : ℕ → ℕ,\n      s 0 = f ∧ s 1 = g ∧\n      (∀ n : ℕ,\n        IsLeast {x : ℕ | s (n + 1) < x ∧\n          (∀ i j : ℕ, i < j → j ≤ n + 1 → x ≠ s i + s j)} (s (n + 2))) ∧\n      ∃ N q : ℕ, 1 ≤ N ∧ 0 < q ∧\n        ∀ x : ℕ, N ≤ x →\n          ((∃ i : ℕ, s i = x) ↔ (∃ i : ℕ, s i = x + q))\n",
+    "state": "preparing",
+    "target_digest": "a8fd188bd6556355722961a4a861ca3ac22346652c7d1de5995f52de3c8128b2"
+  },
+  "target_id": "proposition"
+}
